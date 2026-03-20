@@ -3,655 +3,584 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>JobG • Portfolio & Tools</title>
+<title>JobG</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+<!-- SEO -->
+<meta name="description" content="JobG — developer building intuitive, reliable software. Projects, tools, and contact." />
+<meta name="author" content="JobG" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="JobG — Developer" />
+<meta property="og:description" content="Crafting intuitive, reliable software. View projects and get in touch." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://exchangee.info" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="JobG — Developer" />
+<meta name="twitter:description" content="Crafting intuitive, reliable software. View projects and get in touch." />
+<meta name="twitter:image" content="https://cdn.discordapp.com/attachments/1471582280278474976/1476269904318697585/20.png" />
+
+<!-- Lenis smooth scroll -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.min.js"></script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 
 <style>
-  :root {
-    --bg:        linear-gradient(145deg, #1e2a38, #162133);
-    --card:       #162133;
-    --input-bg:   #1e2a38;
-    --border:     #334155;
-    --accent:     #5dade2;
-    --accent-dark:#2980b9;
-    --green:      #22c55e;
-    --red:        #ef4444;
-    --text:       #e0e6ed;
-    --text-dim:   #b0b9c7;
-  }
+:root {
+  --bg:       #0d0d0d;
+  --surface:  #141414;
+  --surface2: #1a1a1a;
+  --border:   #2a2a2a;
+  --accent:   #c8ff00;
+  --text:     #e8e8e8;
+  --text-dim: #666;
+  --text-mid: #999;
+  --red:      #ff4444;
+  --green:    #00e676;
+  --fd: 'Bebas Neue', sans-serif;
+  --fm: 'DM Mono', monospace;
+  --fb: 'DM Sans', sans-serif;
+}
 
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    scroll-behavior: smooth;
-  }
-  a { text-decoration:none; color:inherit; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+::selection { background: var(--accent); color: #0d0d0d; }
+html { scroll-behavior: auto; }
 
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 50px;
-    background: rgba(30,42,56,0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 2px solid #0f1b2a;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-  }
-  .header-left h1 {
-    font-size: 1.9rem;
-    font-weight: 800;
-    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .header-nav {
-    display: flex;
-    gap: 30px;
-  }
-  .header-nav a {
-    font-weight: 600;
-    transition: all 0.3s;
-  }
-  .header-nav a:hover, .header-nav a.active {
-    color: var(--accent);
-    transform: translateY(-2px);
-  }
+body {
+  font-family: var(--fb);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  cursor: crosshair;
+  overflow-x: hidden;
+}
 
-  .view { display:none; }
-  .view.active { display:block; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 999;
+}
 
-  /* Portfolio – your original style kept */
-  .intro-section {
-    max-width: 700px;
-    margin: 40px auto 60px;
-    padding: 30px 25px;
-    background: #162133;
-    border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
-    text-align: center;
-  }
-  .intro-section h1 {
-    font-size: 3.2rem;
-    font-weight: 900;
-    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 25px;
-  }
-  .intro-section p {
-    font-size: 1.2rem;
-    line-height: 1.5;
-    color: #b0b9c7;
-    margin-bottom: 35px;
-  }
-  .intro-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-  }
-  .btn {
-    padding: 16px 40px;
-    font-weight: 600;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.3s;
-    border: none;
-    color: #e0e6ed;
-    font-size: 1.1rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .btn-primary {
-    background: linear-gradient(90deg, #27ae60, #1e8449);
-    box-shadow: 0 6px 15px rgba(39,174,96,0.6);
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-  }
-  .btn-secondary {
-    background: transparent;
-    border: 2px solid var(--accent);
-    color: var(--accent);
-  }
-  .btn-secondary:hover {
-    background: var(--accent);
-    color: #162133;
-    transform: translateY(-2px);
-  }
+a { text-decoration: none; color: inherit; }
 
-  .projects-section {
-    padding: 80px 50px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .projects-section h2 {
-    text-align: center;
-    font-size: 2.4rem;
-    margin-bottom: 50px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px;
-  }
-  .project-card {
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
-    transition: all 0.4s;
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  .project-card.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .project-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
-  }
-  .project-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    filter: brightness(0.75);
-  }
-  .card-content {
-    background: #1e2a38;
-    padding: 20px;
-  }
-  .project-card h3 {
-    font-size: 1.35rem;
-    margin-bottom: 12px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .project-card p {
-    font-size: 0.95rem;
-    color: #c0c8d0;
-  }
+/* HEADER */
+header {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 48px; height: 64px;
+  background: rgba(13,13,13,0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
 
-  .contact {
-    background: linear-gradient(145deg, #1b2a3c, #162133);
-    padding: 80px 50px;
-    text-align: center;
-    border-radius: 20px;
-    margin: 60px auto;
-    max-width: 900px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s ease;
-  }
-  .contact.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .contact h2 {
-    font-size: 2.6rem;
-    margin-bottom: 50px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .contact-grid {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
-  }
-  .contact-item {
-    background: rgba(30,42,56,0.8);
-    padding: 30px 40px;
-    border-radius: 16px;
-    min-width: 260px;
-    transition: all 0.4s;
-    border: 1px solid rgba(93,173,226,0.2);
-  }
-  .contact-item:hover {
-    transform: translateY(-8px);
-    background: rgba(93,173,226,0.12);
-    border-color: var(--accent);
-  }
-  .contact-item i {
-    font-size: 2.4rem;
-    margin-bottom: 15px;
-    color: var(--accent);
-  }
-  .contact-item h3 {
-    font-size: 1.3rem;
-    margin-bottom: 12px;
-  }
-  .contact-item a {
-    color: var(--accent);
-    font-weight: 600;
-  }
+.logo { font-family: var(--fd); font-size: 2rem; letter-spacing: 0.04em; color: var(--accent); line-height: 1; }
 
-  /* Crypto Tools – Clean & Modern */
-  .crypto-page {
-    max-width: 720px;
-    margin: 60px auto;
-    padding: 50px 40px;
-    background: #162133;
-    border-radius: 20px;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
-  }
-  .crypto-page h1 {
-    font-size: 2.8rem;
-    text-align: center;
-    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 40px;
-  }
-  .tool-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-  @media (max-width: 900px) {
-    .tool-grid { grid-template-columns: 1fr; }
-  }
+nav { display: flex; align-items: center; gap: 8px; }
 
-  .tool-card {
-    background: rgba(30,42,56,0.7);
-    padding: 30px;
-    border-radius: 16px;
-    border: 1px solid rgba(93,173,226,0.2);
-    transition: all 0.3s;
-  }
-  .tool-card:hover {
-    border-color: var(--accent);
-    box-shadow: 0 0 20px rgba(93,173,226,0.15);
-  }
-  .tool-card h2 {
-    font-size: 1.8rem;
-    margin-bottom: 25px;
-    color: var(--accent);
-  }
-  .tool-card label {
-    display: block;
-    margin-bottom: 10px;
-    font-weight: 600;
-  }
-  .tool-card textarea,
-  .tool-card input[type="password"] {
-    width: 100%;
-    padding: 14px 16px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--input-bg);
-    color: var(--text);
-    font-size: 1rem;
-    margin-bottom: 20px;
-    transition: border-color 0.3s, box-shadow 0.3s;
-  }
-  .tool-card textarea:focus,
-  .tool-card input[type="password"]:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(93,173,226,0.2);
-  }
-  .tool-card textarea {
-    min-height: 140px;
-    resize: vertical;
-  }
-  .tool-card .buttons {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    margin: 25px 0;
-  }
-  .tool-card .status {
-    text-align: center;
-    font-weight: 600;
-    min-height: 24px;
-    margin-top: 12px;
-  }
-  .success { color: var(--green); }
-  .error   { color: var(--red); }
+.nav-link {
+  font-family: var(--fm); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-mid); padding: 8px 16px; border: 1px solid transparent; transition: all 0.2s; cursor: pointer;
+}
+.nav-link:hover { color: var(--text); border-color: var(--border); background: var(--surface); }
+.nav-link.active { color: var(--accent); border-color: var(--accent); }
 
-  .copy-btn {
-    margin-left: 12px;
-    padding: 8px 16px;
-    background: rgba(93,173,226,0.15);
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: all 0.2s;
-  }
-  .copy-btn:hover {
-    background: var(--accent);
-    color: #162133;
-  }
+.view { display: none; }
+.view.active { display: block; }
 
-  footer {
-    text-align: center;
-    padding: 40px 20px;
-    color: #8899aa;
-    font-size: 0.95rem;
-  }
+/* HERO */
+.hero { padding: 80px 48px 60px; position: relative; border-bottom: 1px solid var(--border); }
 
-  @media (max-width: 768px) {
-    header { flex-direction: column; padding: 15px 20px; }
-    .header-nav { margin-top: 10px; gap: 20px; }
-    .intro-buttons { flex-direction: column; gap: 15px; }
-    .projects-section { padding: 60px 20px; }
-    .contact { padding: 60px 20px; margin: 40px 20px; }
-    .crypto-page { padding: 40px 20px; }
-    .tool-grid { grid-template-columns: 1fr; }
-  }
+.hero-tag {
+  font-family: var(--fm); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+}
+.hero-tag::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
+
+.hero h1 {
+  font-family: var(--fd); font-size: clamp(5rem, 14vw, 13rem);
+  line-height: 0.92; letter-spacing: -0.01em; color: var(--text); margin-bottom: 40px;
+}
+.hero h1 span { color: var(--accent); }
+
+.hero-sub { max-width: 480px; font-size: 1rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; margin-bottom: 48px; }
+
+.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+.btn-main {
+  font-family: var(--fm); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 14px 32px; background: var(--accent); color: #0d0d0d;
+  border: none; cursor: pointer; transition: all 0.2s; font-weight: 500; display: inline-block;
+}
+.btn-main:hover { background: #fff; transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--accent); }
+
+.btn-ghost {
+  font-family: var(--fm); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 13px 32px; background: transparent; color: var(--text-mid);
+  border: 1px solid var(--border); cursor: pointer; transition: all 0.2s; display: inline-block;
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--text-mid); }
+
+.hero-line { position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, var(--accent) 0%, transparent 60%); }
+
+/* PROJECTS */
+.projects-wrap { padding: 80px 48px; }
+
+.section-header { display: flex; align-items: baseline; gap: 24px; margin-bottom: 48px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+.section-title { font-family: var(--fd); font-size: 3.5rem; letter-spacing: 0.02em; }
+.section-count { font-family: var(--fm); font-size: 0.75rem; color: var(--text-dim); letter-spacing: 0.1em; margin-left: auto; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+
+.proj-card { background: var(--bg); overflow: hidden; transition: background 0.3s; position: relative; }
+.proj-card:hover { background: var(--surface); }
+.proj-card:hover .proj-img { filter: brightness(0.45) contrast(1.1); }
+.proj-card:hover .proj-arrow { opacity: 1; transform: translate(0,0); }
+
+.proj-img-wrap { position: relative; overflow: hidden; height: 200px; }
+.proj-img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4) contrast(1.1) grayscale(0.3); transition: filter 0.5s; }
+
+.proj-arrow { position: absolute; top: 16px; right: 16px; font-size: 1.2rem; color: var(--accent); opacity: 0; transform: translate(4px,-4px); transition: all 0.3s; }
+
+.proj-num { position: absolute; bottom: 12px; left: 20px; font-family: var(--fd); font-size: 4rem; line-height: 1; color: rgba(200,255,0,0.1); pointer-events: none; }
+
+.proj-body { padding: 24px 28px 32px; border-top: 1px solid var(--border); }
+.proj-name { font-family: var(--fd); font-size: 2rem; letter-spacing: 0.03em; margin-bottom: 12px; line-height: 1; }
+.proj-desc { font-size: 0.875rem; line-height: 1.6; color: var(--text-mid); font-weight: 300; }
+.proj-tag { display: inline-block; margin-top: 16px; font-family: var(--fm); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--border); color: var(--text-dim); }
+
+/* CONTACT */
+.contact-wrap { border-top: 1px solid var(--border); padding: 80px 48px; }
+.contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+.contact-left h2 { font-family: var(--fd); font-size: clamp(3rem, 6vw, 6rem); line-height: 0.9; margin-bottom: 24px; }
+.contact-left h2 em { font-style: normal; color: var(--accent); }
+.contact-left p { font-size: 0.9rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; max-width: 320px; }
+
+.contact-links { display: flex; flex-direction: column; border: 1px solid var(--border); }
+
+.contact-link { display: flex; align-items: center; justify-content: space-between; padding: 24px 28px; border-bottom: 1px solid var(--border); transition: all 0.2s; }
+.contact-link:last-child { border-bottom: none; }
+.contact-link:hover { background: var(--surface); padding-left: 36px; }
+.contact-link:hover .c-arrow { color: var(--accent); transform: rotate(-45deg); }
+
+.contact-link-left { display: flex; align-items: center; gap: 16px; }
+.c-icon { width: 40px; height: 40px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: var(--text-mid); }
+.c-label { font-family: var(--fm); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; }
+.c-value { font-size: 0.9rem; color: var(--text); }
+.c-arrow { font-size: 1rem; color: var(--text-dim); transition: all 0.2s; }
+
+/* CRYPTO */
+.crypto-wrap { padding: 64px 48px; max-width: 1100px; margin: 0 auto; }
+
+.crypto-header { margin-bottom: 48px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.crypto-header h1 { font-family: var(--fd); font-size: 3.5rem; letter-spacing: 0.02em; margin-bottom: 8px; }
+.crypto-header p { font-family: var(--fm); font-size: 0.75rem; color: var(--text-dim); letter-spacing: 0.1em; }
+
+.tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+
+.tool-pane { background: var(--bg); padding: 36px; }
+
+.tool-pane-title { font-family: var(--fd); font-size: 2.2rem; letter-spacing: 0.03em; margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+.tool-pane-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.field-label { font-family: var(--fm); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; display: block; }
+.field-note { color: var(--text-dim); font-size: 0.6rem; letter-spacing: 0.08em; font-weight: 300; }
+
+textarea, input[type="password"] {
+  width: 100%; padding: 12px 16px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--fm); font-size: 0.82rem; line-height: 1.6;
+  margin-bottom: 20px; outline: none; transition: border-color 0.2s; -webkit-appearance: none;
+}
+textarea { min-height: 120px; resize: vertical; }
+textarea:focus, input[type="password"]:focus { border-color: var(--accent); }
+textarea::placeholder, input::placeholder { color: var(--text-dim); font-size: 0.78rem; }
+
+.tool-buttons { display: flex; gap: 8px; margin-bottom: 24px; }
+
+.btn-run {
+  flex: 1; font-family: var(--fm); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 12px; background: var(--accent); color: #0d0d0d; border: none; cursor: pointer; transition: all 0.2s; font-weight: 500;
+}
+.btn-run:disabled { background: var(--surface2); color: var(--text-dim); cursor: not-allowed; }
+.btn-run:not(:disabled):hover { background: #fff; }
+
+.btn-clr {
+  font-family: var(--fm); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 12px 20px; background: transparent; color: var(--text-dim); border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+}
+.btn-clr:hover { border-color: var(--text-mid); color: var(--text); }
+
+.output-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+
+.btn-copy {
+  font-family: var(--fm); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 5px 12px; background: transparent; color: var(--text-dim); border: 1px solid var(--border); cursor: pointer; transition: all 0.2s; display: none;
+}
+.btn-copy:hover { color: var(--accent); border-color: var(--accent); }
+
+.status { font-family: var(--fm); font-size: 0.72rem; letter-spacing: 0.08em; margin-top: 10px; min-height: 18px; }
+.status.ok  { color: var(--green); }
+.status.err { color: var(--red); }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--border); padding: 28px 48px; display: flex; align-items: center; justify-content: space-between; }
+.footer-left { font-family: var(--fd); font-size: 1.4rem; color: var(--text-dim); letter-spacing: 0.04em; }
+.footer-right { font-family: var(--fm); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--text-dim); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { opacity: 0; animation: fadeUp 0.6s cubic-bezier(0.25,0.46,0.45,0.94) forwards; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.22s; }
+.delay-3 { animation-delay: 0.34s; }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  header { padding: 0 24px; }
+  .hero, .projects-wrap, .contact-wrap, .crypto-wrap { padding-left: 24px; padding-right: 24px; }
+  .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+  .tool-grid { grid-template-columns: 1fr; }
+  .tool-pane { padding: 24px; }
+  footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+}
+@media (max-width: 580px) {
+  .hero h1 { font-size: 5rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; text-align: center; }
+}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-left">
-    <h1>JobG</h1>
-  </div>
-  <nav class="header-nav">
-    <a href="#" class="active" data-view="portfolioView">Portfolio</a>
-    <a href="#" data-view="cryptoView">Tools soon</a>
+  <div class="logo">JobG</div>
+  <nav>
+    <a href="#" class="nav-link active" data-view="portfolioView">Portfolio</a>
+    <a href="#" class="nav-link" data-view="cryptoView">Tools</a>
   </nav>
 </header>
 
-<!-- PORTFOLIO VIEW – your original preserved -->
+<!-- PORTFOLIO -->
 <section id="portfolioView" class="view active">
-  <section class="intro-section" id="about">
-    <h1>About me</h1>
-    <p>
-      I am a new developer dedicated to crafting intuitive, reliable software.<br>
-      My focus is on building practical solutions users can trust.
+
+  <div class="hero">
+    <div class="hero-tag fade-up">Developer · Builder</div>
+    <h1 class="fade-up delay-1">JobG<br></h1>
+    <p class="hero-sub fade-up delay-2">
+      Dedicated to crafting intuitive, reliable software.<br>
+      Focus on practical solutions people can actually trust.
     </p>
-    <div class="intro-buttons">
-      <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View Projects</a>
-      <a href="#contact" class="btn btn-secondary"><i class="fas fa-envelope"></i> Get in Touch</a>
+    <div class="hero-actions fade-up delay-3">
+      <a href="#projects" class="btn-main js-anchor"><i class="fas fa-code"></i>&nbsp; Projects</a>
+      <a href="#contact" class="btn-ghost js-anchor">Contact &rarr;</a>
     </div>
-  </section>
+    <div class="hero-line"></div>
+  </div>
 
-  <section class="projects-section" id="projects">
-    <h2>Projects</h2>
-    <div class="projects">
-      <div class="project-card">
-        <img src="https://cdn.discordapp.com/attachments/1471582280278474976/1476269904318697585/20.png?ex=69a082fc&is=699f317c&hm=77f2e287cb833462ef956ff98254e87ff836a960782b975f7a0e7712001cc9c3&" alt="LethalExchange" />
-        <div class="card-content">
-          <h3><i class="fas fa-exchange-alt"></i> LethalExchange</h3>
-          <p>Secure online exchange platform – fast, convenient, and reliable transactions.</p>
-        </div>
-      </div>
-      <div class="project-card">
-        <img src="https://cdn.discordapp.com/attachments/1471582280278474976/1476272959084564722/19.png?ex=69a085d5&is=699f3455&hm=4e1d8484cac6d6ec754955a300a10ff3b360f37a25f9fd667943bd3cf7abead2&" alt="Marketplace" />
-        <div class="card-content">
-          <h3><i class="fas fa-store"></i> Marketplace</h3>
-          <p>A streamlined Discord-based marketplace for browsing and trading digital accounts with a smooth, user-focused experience.</p>
-        </div>
-      </div>
-      <div class="project-card">
-        <img src="https://cdn.discordapp.com/attachments/1471582280278474976/1476272974809272351/21.png?ex=69a085d9&is=699f3459&hm=bdeb563b6a05d92bcfbfd5de7b7fe2a00960c407127772e3010dcf81c3024fe7&" alt="Soon" />
-        <div class="card-content">
-          <h3><i class="fas fa-hourglass-half"></i> Soon</h3>
-          <p>Coming soon</p>
-        </div>
-      </div>
+  <div class="projects-wrap" id="projects">
+    <div class="section-header reveal">
+      <span class="section-title">PROJECTS</span>
+      <span class="section-count">03 works</span>
     </div>
-  </section>
+    <div class="projects-grid">
 
-  <section class="contact" id="contact">
-    <h2>Contact Me</h2>
-    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:40px;margin-top:40px;">
-      <div class="contact-item" style="background:rgba(30,42,56,0.8);padding:30px 40px;border-radius:16px;min-width:260px;transition:all 0.4s;border:1px solid rgba(93,173,226,0.2);">
-        <i class="fas fa-envelope" style="font-size:2.4rem;color:#5dade2;margin-bottom:15px;"></i>
-        <h3>Email</h3>
-        <a href="mailto:JobGS@proton.me">JobGS@proton.me</a>
+      <div class="proj-card reveal">
+        <div class="proj-img-wrap">
+          <span class="proj-num">01</span>
+          <span class="proj-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-name">LETHALEXCHANGE</div>
+          <p class="proj-desc">Secure online exchange platform - fast, convenient, and reliable transactions.</p>
+          <span class="proj-tag">Platform</span>
+        </div>
       </div>
-      <div class="contact-item" style="background:rgba(30,42,56,0.8);padding:30px 40px;border-radius:16px;min-width:260px;transition:all 0.4s;border:1px solid rgba(93,173,226,0.2);">
-        <i class="fab fa-discord" style="font-size:2.4rem;color:#5dade2;margin-bottom:15px;"></i>
-        <h3>Discord</h3>
-        <a href="https://discord.com/users/706661207767253142" target="_blank">JobG#0001</a>
+
+      <div class="proj-card reveal">
+        <div class="proj-img-wrap">
+          <span class="proj-num">02</span>
+          <span class="proj-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-name">MARKETPLACE</div>
+          <p class="proj-desc">Discord-based marketplace for browsing and trading digital accounts with a smooth, user-focused experience.</p>
+          <span class="proj-tag">Marketplace</span>
+        </div>
       </div>
-      <div class="contact-item" style="background:rgba(30,42,56,0.8);padding:30px 40px;border-radius:16px;min-width:260px;transition:all 0.4s;border:1px solid rgba(93,173,226,0.2);">
-        <i class="fab fa-github" style="font-size:2.4rem;color:#5dade2;margin-bottom:15px;"></i>
-        <h3>GitHub</h3>
-        <a href="https://github.com/jobcenterai" target="_blank">@jobcenterai</a>
+
+      <div class="proj-card reveal">
+        <div class="proj-img-wrap">
+          <span class="proj-num">03</span>
+        </div>
+        <div class="proj-body">
+          <div class="proj-name">COMING SOON</div>
+          <p class="proj-desc">Something new is in the works.</p>
+          <span class="proj-tag">TBA</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="contact-wrap" id="contact">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <h2>GET IN<br><em>TOUCH</em></h2>
+        <p>Want to work together or just say hello? Reach out through any of these channels.</p>
+      </div>
+      <div class="contact-links reveal">
+        <a href="mailto:JobGS@proton.me" class="contact-link">
+          <div class="contact-link-left">
+            <div class="c-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="c-label">Email</div>
+              <div class="c-value">JobGS@proton.me</div>
+            </div>
+          </div>
+          <i class="fas fa-arrow-right c-arrow"></i>
+        </a>
+        <a href="https://discord.com/users/706661207767253142" target="_blank" class="contact-link">
+          <div class="contact-link-left">
+            <div class="c-icon"><i class="fab fa-discord"></i></div>
+            <div>
+              <div class="c-label">Discord</div>
+              <div class="c-value">JobG#0001</div>
+            </div>
+          </div>
+          <i class="fas fa-arrow-right c-arrow"></i>
+        </a>
+        <a href="https://github.com/jobcenterai" target="_blank" class="contact-link">
+          <div class="contact-link-left">
+            <div class="c-icon"><i class="fab fa-github"></i></div>
+            <div>
+              <div class="c-label">GitHub</div>
+              <div class="c-value">@jobcenterai</div>
+            </div>
+          </div>
+          <i class="fas fa-arrow-right c-arrow"></i>
+        </a>
       </div>
     </div>
-  </section>
+  </div>
+
 </section>
 
-<!-- ENCRYPT + DECRYPT TOOLS -->
+<!-- TOOLS -->
 <section id="cryptoView" class="view">
-  <div class="crypto-page">
-    <h1>Crypto Tools</h1>
-
+  <div class="crypto-wrap">
+    <div class="crypto-header">
+      <h1>CRYPTO TOOLS</h1>
+      <p>AES-256-GCM &nbsp;·&nbsp; PBKDF2 &nbsp;·&nbsp; client-side only &nbsp;·&nbsp; no data leaves your browser</p>
+    </div>
     <div class="tool-grid">
-      <!-- Encrypt -->
-      <div class="tool-card">
-        <h2>Encrypt</h2>
-        <label for="eIn">Message</label>
+
+      <div class="tool-pane">
+        <div class="tool-pane-title">Encrypt</div>
+        <label class="field-label" for="eIn">Message</label>
         <textarea id="eIn" placeholder="Type or paste your message..."></textarea>
-
-        <label for="ePw">
-          Password <small>(optional – leave blank for no password)</small>
-        </label>
-        <input type="password" id="ePw" placeholder="Password or leave blank" autocomplete="new-password"/>
-
-        <div class="encrypt-buttons">
-          <button id="eBtn" class="btn btn-primary" disabled>Encrypt</button>
-          <button id="eClr" class="btn btn-secondary">Clear</button>
+        <label class="field-label" for="ePw">Password <span class="field-note">— optional</span></label>
+        <input type="password" id="ePw" placeholder="Leave blank for no password" autocomplete="new-password"/>
+        <div class="tool-buttons">
+          <button id="eBtn" class="btn-run" disabled>Encrypt</button>
+          <button id="eClr" class="btn-clr">Clear</button>
         </div>
-
-        <div style="display:flex;align-items:center;gap:12px;margin:25px 0 10px;">
-          <label for="eOut" style="flex:1;">Encrypted (Base64)</label>
-          <button id="copyEncrypt" class="copy-btn" style="display:none;">Copy</button>
+        <div class="output-bar">
+          <label class="field-label" style="margin:0" for="eOut">Result (Base64)</label>
+          <button id="copyEncrypt" class="btn-copy">Copy</button>
         </div>
         <textarea id="eOut" readonly placeholder="Result will appear here..."></textarea>
-
         <div id="eSt" class="status"></div>
       </div>
 
-      <!-- Decrypt -->
-      <div class="tool-card">
-        <h2>Decrypt</h2>
-        <label for="dIn">Encrypted Message (Base64)</label>
+      <div class="tool-pane">
+        <div class="tool-pane-title">Decrypt</div>
+        <label class="field-label" for="dIn">Encrypted (Base64)</label>
         <textarea id="dIn" placeholder="Paste Base64 encrypted text here..."></textarea>
-
-        <label for="dPw">
-          Password <small>(optional – leave blank if no password used)</small>
-        </label>
-        <input type="password" id="dPw" placeholder="Password or leave blank" autocomplete="new-password"/>
-
-        <div class="encrypt-buttons">
-          <button id="dBtn" class="btn btn-primary" disabled>Decrypt</button>
-          <button id="dClr" class="btn btn-secondary">Clear</button>
+        <label class="field-label" for="dPw">Password <span class="field-note">— optional</span></label>
+        <input type="password" id="dPw" placeholder="Leave blank if none was used" autocomplete="new-password"/>
+        <div class="tool-buttons">
+          <button id="dBtn" class="btn-run" disabled>Decrypt</button>
+          <button id="dClr" class="btn-clr">Clear</button>
         </div>
-
-        <div style="display:flex;align-items:center;gap:12px;margin:25px 0 10px;">
-          <label for="dOut" style="flex:1;">Decrypted Result</label>
-          <button id="copyDecrypt" class="copy-btn" style="display:none;">Copy</button>
+        <div class="output-bar">
+          <label class="field-label" style="margin:0" for="dOut">Result</label>
+          <button id="copyDecrypt" class="btn-copy">Copy</button>
         </div>
         <textarea id="dOut" readonly placeholder="Result will appear here..."></textarea>
-
         <div id="dSt" class="status"></div>
       </div>
+
     </div>
   </div>
 </section>
 
 <footer>
-  © 2026 JobG • All client-side • Works on GitHub Pages
+  <span class="footer-left">JobG</span>
+  <span class="footer-right">&copy; 2026 &mdash; All client-side</span>
 </footer>
 
 <script>
-// Navigation
-const views = document.querySelectorAll('.view');
-const navLinks = document.querySelectorAll('.header-nav a');
+// ── LENIS SMOOTH SCROLL ──
+const lenis = new Lenis({
+  duration: 1.2,
+  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothTouch: false,
+});
 
-function showView(viewId) {
-  views.forEach(v => v.classList.toggle('active', v.id === viewId));
-  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('data-view') === viewId));
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+(function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+})(0);
 
-navLinks.forEach(link => {
-  link.addEventListener('click', e => {
-    e.preventDefault();
-    showView(link.getAttribute('data-view'));
+// Anchor links routed through Lenis
+document.querySelectorAll('a.js-anchor').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) lenis.scrollTo(target, { offset: -72, duration: 1.4 });
+    }
   });
 });
 
-// Crypto Helpers
+// ── NAV ──
+const views    = document.querySelectorAll('.view');
+const navLinks = document.querySelectorAll('.nav-link');
+
+function showView(id) {
+  views.forEach(v => v.classList.toggle('active', v.id === id));
+  navLinks.forEach(a => a.classList.toggle('active', a.dataset.view === id));
+  lenis.scrollTo(0, { immediate: true });
+  // Re-observe newly visible reveal elements
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => revObs.observe(el));
+}
+
+navLinks.forEach(l => l.addEventListener('click', e => {
+  e.preventDefault();
+  showView(l.dataset.view);
+}));
+
+// ── SCROLL REVEAL ──
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+// ── CRYPTO ──
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 
-async function deriveKey(password, salt = null) {
+async function deriveKey(pw, salt = null) {
   if (!salt) salt = crypto.getRandomValues(new Uint8Array(16));
-  const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
-  return {
-    key: await crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' },
-      keyMaterial, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
-    ),
-    salt
-  };
+  const km = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' },
+    km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+  );
+  return { key, salt };
 }
 
-async function encrypt(text, password = '') {
-  const { key, salt } = await deriveKey(password);
+async function doEncrypt(text, pw = '') {
+  const { key, salt } = await deriveKey(pw);
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(text));
-  const combined = new Uint8Array(salt.byteLength + iv.byteLength + encrypted.byteLength);
-  combined.set(salt, 0);
-  combined.set(iv, salt.byteLength);
-  combined.set(new Uint8Array(encrypted), salt.byteLength + iv.byteLength);
-  return btoa(String.fromCharCode(...combined));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(text));
+  const out = new Uint8Array(salt.byteLength + iv.byteLength + ct.byteLength);
+  out.set(salt); out.set(iv, 16); out.set(new Uint8Array(ct), 28);
+  return btoa(String.fromCharCode(...out));
 }
 
-async function decrypt(base64, password = '') {
-  const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
-  if (bytes.length < 28) throw new Error('Invalid data');
-  const salt = bytes.slice(0, 16);
-  const iv = bytes.slice(16, 28);
-  const data = bytes.slice(28);
-  const { key } = await deriveKey(password, salt);
-  const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
-  return dec.decode(decrypted);
+async function doDecrypt(b64, pw = '') {
+  const b = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  if (b.length < 28) throw new Error('Invalid data');
+  const { key } = await deriveKey(pw, b.slice(0, 16));
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, key, b.slice(28));
+  return dec.decode(pt);
 }
 
-// Encrypt logic
-function toggleEncrypt() {
-  document.getElementById('eBtn').disabled = !document.getElementById('eIn').value.trim();
-  document.getElementById('copyEncrypt').style.display = document.getElementById('eOut').value ? 'inline-block' : 'none';
-}
+function makePanel(ids) {
+  const { inId, pwId, outId, runId, clrId, cpId, stId } = ids;
+  const inEl  = document.getElementById(inId);
+  const pwEl  = document.getElementById(pwId);
+  const outEl = document.getElementById(outId);
+  const runEl = document.getElementById(runId);
+  const stEl  = document.getElementById(stId);
+  const cpEl  = document.getElementById(cpId);
 
-document.getElementById('eIn').oninput = document.getElementById('ePw').oninput = toggleEncrypt;
-
-document.getElementById('eBtn').onclick = async () => {
-  const status = document.getElementById('eSt');
-  status.className = 'status';
-  status.textContent = '';
-  try {
-    document.getElementById('eOut').value = await encrypt(document.getElementById('eIn').value.trim(), document.getElementById('ePw').value);
-    status.textContent = document.getElementById('ePw').value ? 'Encrypted successfully!' : 'Encrypted (no password – very weak security!)';
-    status.classList.add('success');
-    toggleEncrypt();
-  } catch (err) {
-    status.textContent = 'Error: ' + err.message;
-    status.classList.add('error');
+  function sync() {
+    runEl.disabled = !inEl.value.trim();
+    cpEl.style.display = outEl.value ? 'inline-block' : 'none';
   }
-};
 
-document.getElementById('eClr').onclick = () => {
-  document.getElementById('eIn').value = '';
-  document.getElementById('ePw').value = '';
-  document.getElementById('eOut').value = '';
-  document.getElementById('eSt').textContent = '';
-  toggleEncrypt();
-};
+  inEl.addEventListener('input', sync);
+  pwEl.addEventListener('input', sync);
 
-// Decrypt logic
-function toggleDecrypt() {
-  document.getElementById('dBtn').disabled = !document.getElementById('dIn').value.trim();
-  document.getElementById('copyDecrypt').style.display = document.getElementById('dOut').value ? 'inline-block' : 'none';
-}
-
-document.getElementById('dIn').oninput = document.getElementById('dPw').oninput = toggleDecrypt;
-
-document.getElementById('dBtn').onclick = async () => {
-  const status = document.getElementById('dSt');
-  status.className = 'status';
-  status.textContent = '';
-  try {
-    document.getElementById('dOut').value = await decrypt(document.getElementById('dIn').value.trim(), document.getElementById('dPw').value);
-    status.textContent = document.getElementById('dPw').value ? 'Decrypted successfully!' : 'Decrypted (no password used)';
-    status.classList.add('success');
-    toggleDecrypt();
-  } catch (err) {
-    status.textContent = err.message.includes('OperationError') ? 'Wrong password or invalid data' : 'Error: ' + err.message;
-    status.classList.add('error');
-  }
-};
-
-document.getElementById('dClr').onclick = () => {
-  document.getElementById('dIn').value = '';
-  document.getElementById('dPw').value = '';
-  document.getElementById('dOut').value = '';
-  document.getElementById('dSt').textContent = '';
-  toggleDecrypt();
-};
-
-// Copy buttons
-document.getElementById('copyEncrypt').onclick = () => {
-  const el = document.getElementById('eOut');
-  el.select();
-  document.execCommand('copy');
-  const st = document.getElementById('eSt');
-  st.textContent = 'Copied!';
-  st.classList.add('success');
-  setTimeout(() => { st.textContent = ''; }, 2000);
-};
-
-document.getElementById('copyDecrypt').onclick = () => {
-  const el = document.getElementById('dOut');
-  el.select();
-  document.execCommand('copy');
-  const st = document.getElementById('dSt');
-  st.textContent = 'Copied!';
-  st.classList.add('success');
-  setTimeout(() => { st.textContent = ''; }, 2000);
-};
-
-// Scroll reveal (your original)
-const cards = document.querySelectorAll('.project-card');
-const contact = document.querySelector('.contact');
-const footer = document.querySelector('footer');
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
+  document.getElementById(clrId).addEventListener('click', () => {
+    inEl.value = pwEl.value = outEl.value = stEl.textContent = '';
+    stEl.className = 'status';
+    sync();
   });
-}, { threshold: 0.1 });
 
-cards.forEach(c => observer.observe(c));
-observer.observe(contact);
-observer.observe(footer);
+  cpEl.addEventListener('click', () => {
+    navigator.clipboard.writeText(outEl.value).then(() => {
+      stEl.textContent = 'Copied!';
+      stEl.className = 'status ok';
+      setTimeout(() => { stEl.textContent = ''; }, 1800);
+    });
+  });
 
-// Init
-showView('portfolioView');
+  return { inEl, pwEl, outEl, runEl, stEl, sync };
+}
+
+// Encrypt
+const ep = makePanel({ inId:'eIn', pwId:'ePw', outId:'eOut', runId:'eBtn', clrId:'eClr', cpId:'copyEncrypt', stId:'eSt' });
+document.getElementById('eBtn').addEventListener('click', async () => {
+  ep.stEl.className = 'status';
+  try {
+    ep.outEl.value = await doEncrypt(ep.inEl.value.trim(), ep.pwEl.value);
+    ep.stEl.textContent = ep.pwEl.value ? 'Encrypted.' : 'Encrypted — no password (weak).';
+    ep.stEl.classList.add('ok');
+    ep.sync();
+  } catch (err) {
+    ep.stEl.textContent = 'Error: ' + err.message;
+    ep.stEl.classList.add('err');
+  }
+});
+
+// Decrypt
+const dp = makePanel({ inId:'dIn', pwId:'dPw', outId:'dOut', runId:'dBtn', clrId:'dClr', cpId:'copyDecrypt', stId:'dSt' });
+document.getElementById('dBtn').addEventListener('click', async () => {
+  dp.stEl.className = 'status';
+  try {
+    dp.outEl.value = await doDecrypt(dp.inEl.value.trim(), dp.pwEl.value);
+    dp.stEl.textContent = dp.pwEl.value ? 'Decrypted.' : 'Decrypted (no password).';
+    dp.stEl.classList.add('ok');
+    dp.sync();
+  } catch (err) {
+    dp.stEl.textContent = err.message.includes('OperationError') ? 'Wrong password or corrupt data.' : 'Error: ' + err.message;
+    dp.stEl.classList.add('err');
+  }
+});
 </script>
 </body>
 </html>
